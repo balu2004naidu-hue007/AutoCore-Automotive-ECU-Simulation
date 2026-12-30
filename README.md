@@ -1,5 +1,19 @@
 # AutoCore — Automotive Multi-ECU Communication & Diagnostics Platform
 
+[**Try the CAN dashboard ↗**](https://balu2004naidu-hue007.github.io/#lab-can) · [Engineering portfolio](https://balu2004naidu-hue007.github.io/)
+
+Inject 16 transmission errors twice. The example passes through Error Passive and reaches Bus-Off. It illustrates the counter rule only. Use the local C++ simulation for ECU traffic, diagnostics and controlled recovery.
+
+[Windows setup](#windows-quick-start) · [Run a fault scenario](#guided-demonstration) · [Verification](#verification)
+
+```mermaid
+flowchart TD
+ A[Four simulated ECUs] <--> B[Virtual CAN network]
+ B <--> C[ISO-TP and UDS]
+ D[Fault injection] --> B
+ A --> E[Dashboard]
+```
+
 **AutoCore v1.6.1** is a laptop-based C++17 simulation of a small automotive electronic network. It models four logical ECUs communicating through a virtual Classic CAN network and provides diagnostic services, fault injection, CAN controller fault confinement, Bus-Off recovery, and a local interactive dashboard.
 
 > **Scope:** This is an educational software simulation. It is not connected to a real vehicle, does not implement the electrical/bit-level CAN physical layer, and is not an OEM-certified diagnostic stack.
