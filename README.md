@@ -167,3 +167,15 @@ MIT License. See LICENSE inside the source package.
 ## Disclaimer
 
 AutoCore is an educational simulation and prototyping project. It has not been validated against a physical vehicle, production CAN controller, OEM requirements, or automotive safety/certification processes. Do not use it to control or diagnose a real vehicle.
+
+## Linux regression checks
+
+From a clean checkout with CMake, a C++17 compiler and Python 3.10 or newer, run the following commands. The second CTest case starts the local dashboard against the compiled engine. No CAN hardware is required.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --parallel 2
+ctest --test-dir build --output-on-failure
+```
+
+The Linux audit passed both targets, including 17 dashboard integration groups. The integration test uses a virtual bus. Physical transceiver timing and recovery still need a bench test.
